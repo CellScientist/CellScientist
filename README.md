@@ -1,23 +1,34 @@
-<p align="center"><img src="docs/cell.svg" width="76" alt="CellScientist pixel robot"></p>
+<p align="center"><img src="docs/cell.svg" width="66" alt=""></p>
+<h1 align="center">CellScientist</h1>
+<p align="center">
+  <strong>Grounding Autonomous Scientific Discovery in Biological Knowledge and Data</strong><br>
+  Yuyang Sun · Tianjie Ju · Xiaotian Wang · Hao Fei
+</p>
+<p align="center">
+  <a href="https://cellscientist.github.io/">Homepage</a> · <a href="https://cellscientist.github.io/research/CellScientist.pdf">Paper (PDF)</a> · <a href="https://cellscientist.github.io/project.html">Project Website</a> · <a href="https://cellscientist.github.io/demo.html">Demo</a> · <a href="README.zh-CN.md">中文</a>
+</p>
 
-# CellScientist
+CellScientist is an autonomous research agent for **single-cell and spatial omics**. Given a research question and a dataset, it proposes hypotheses, checks which comparisons the data support, runs the analyses and links manuscript claims to recorded results.
 
-**Grounding Autonomous Scientific Discovery in Biological Knowledge and Data**
+[Quick start](#start-offline) · [20 topics and 12 datasets](docs/DATA.md) · [Experiment protocol](docs/EXPERIMENTS.md) · [Citation](CITATION.cff) · [License and sources](NOTICE.md)
 
-Yuyang Sun, Tianjie Ju, Xiaotian Wang, Hao Fei · Preprint, December 2026
+## How CellScientist works
 
-[中文指南](README.zh-CN.md) · [Data and topics](docs/DATA.md) · [Experiment protocol](docs/EXPERIMENTS.md) · [Citation](CITATION.cff) · [Source and license](NOTICE.md)
+### 1. What can the data tell us?
 
-CellScientist is an autonomous research agent for single-cell and spatial omics. Given a topic brief and a prepared dataset, it proposes hypotheses, checks the proposed comparisons, runs analyses and writes a manuscript linked to recorded results.
+Consider [lung recovery after influenza](ai_scientist/ideas/topic_seeds/seed_01.md). A stronger recovery signal could mean that a cell population became more abundant, or that cells in that population changed their gene expression. How can we tell these explanations apart?
 
-This repository contains the **main CellScientist experiment** for 20 topics across 12 input datasets. It is based on the September 22, 2026 main research snapshot. It excludes separate component-removal experiments, other systems, the website and the desktop demonstration.
+[![Figure 1. Biological priors inform hypothesis generation. Scientific semantic alignment checks whether the data, unit of inference and analysis can answer the question.](docs/figure1.png)](docs/figure1.png)
 
-## What the agent checks
+**Figure 1.** [Comprehensive Biological Prior Injection](knowledge_base) draws on prior studies and methods to suggest competing explanations. [Scientific Semantic Alignment](ai_scientist/research_contract.py) checks whether the study design can distinguish them. The lung atlas contains 123,154 cells from **25 mice**, so the mouse is the independent unit of analysis.
 
-- **Scientific Semantic Alignment** connects the question to a unit of inference, an estimand, controls and decision criteria. The compiler checks these choices against observed dataset properties.
-- **Comprehensive Biological Prior Injection** supplies biological priors, established methods, literature and tool constraints during research planning and execution.
+### 2. How does a hypothesis become a reported result?
 
-For example, [T01](ai_scientist/ideas/topic_seeds/seed_01.md) asks whether the lung recovery signal reflects a shift in cell proportions or a change within a population. The analysis uses the mouse as the unit of inference. The 123,154 cells in this atlas came from 25 mice.
+[![Figure 2. Candidate selection leads to a fixed analysis plan, four stages of testing, scientific review and a manuscript linked to the evidence.](docs/figure2.png)](docs/figure2.png)
+
+**Figure 2.** [Feasibility checks](ai_scientist/idea_evolution.py) guide candidate selection without ranking ideas by preliminary effect sizes or *p*-values. Once the plan is fixed, the agent runs the primary analysis, resampling, falsification tests and sensitivity analyses. The report can include null or inconclusive findings.
+
+**What happened in the [lung study](https://cellscientist.github.io/research/examples/T01.pdf)?** Infection stage alone explained 72.7% of the variation in a myeloid gene expression score. Adding stage to a model that already included cell proportions increased the explained variance by only 0.8 percentage points. The agent checked this result by resampling mice within each stage.
 
 ## Start offline
 
@@ -57,6 +68,8 @@ bash run_ai_scientist.sh evolve ai_scientist/ideas/topic_seeds/seed_01.md idea_e
 Inspect `pipeline_status.json` first. Depending on the stage reached, the run directory also contains a dataset card, candidate pool, lineage and `audit_archive/`. Review the results, controls, failures and underlying code before using any generated claims. Clearly disclose machine generation in manuscripts. See [LICENSE](LICENSE).
 
 ## Scope of the reported results
+
+This release contains the main CellScientist workflow for 20 topics across 12 datasets, based on the September 22, 2026 research snapshot. Separate ablation runs, baseline systems, historical outputs, the website and the desktop demo are excluded.
 
 In the preprint, one automated judge scored 300 manuscripts from five configurations. With the same GPT backbone, CellScientist scored higher than OpenScientist on 19 of 20 topics, with a mean paired gain of 0.81 on a 10-point scale (95% CI 0.45–1.11). The scores describe manuscript evaluations. See [the experiment protocol](docs/EXPERIMENTS.md) for the limits of this snapshot and the distinction between scored manuscripts and attempts.
 
