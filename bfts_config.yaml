@@ -1,0 +1,121 @@
+# path to the task data directory
+data_dir: "data"
+preprocess_data: False
+
+goal: null
+eval: null
+
+log_dir: logs
+workspace_dir: workspaces
+
+# whether to copy the data to the workspace directory (otherwise it will be symlinked)
+# copying is recommended to prevent the agent from accidentally modifying the original data
+copy_data: True
+
+exp_name: run # a random experiment name will be generated if not provided
+
+# settings for code execution
+exec:
+  timeout: 3600
+  agent_file_name: runfile.py
+  format_tb_ipython: False
+
+generate_report: True
+max_main_stage: 4
+probe_mode: False
+# LLM settings for final report from journal
+report:
+  model: gpt-5.6-sol
+  temp: 1.0
+
+experiment:
+  num_syn_datasets: 1
+
+# Stage 1A is deterministic and runs once before the Stage 1B tree search. In
+# auto mode it activates when the Research Contract declares primary_data_paths.
+data_preparation:
+  mode: auto
+  chunk_size: 100000
+
+debug:
+  stage4: False
+
+# agent hyperparams
+agent:
+  type: parallel
+  num_workers: 2
+  stages:
+    # Restore the upstream Stage 1 analysis-search budget. Deterministic data
+    # preparation is a separate gate and does not consume these candidates.
+    stage1_max_iters: 20
+    stage2_max_iters: 6
+    stage3_max_iters: 6
+    stage4_max_iters: 8
+  # how many improvement iterations to run
+  steps: 5 # if stage-specific max_iters are not provided, the agent will use this value for all stages
+  # whether to instruct the agent to use CV (set to 1 to disable)
+  k_fold_validation: 1
+  multi_seed_eval:
+    num_seeds: 2 # keep seed evaluation within the two-GPU run limit
+  # whether to instruct the agent to generate a prediction function
+  expose_prediction: False
+  # whether to provide the agent with a preview of the data
+  data_preview: False
+
+  # Execute generated code directly; use runtime errors and outputs for debug.
+  # Set true to opt into the additional pre-execution LLM code review.
+  code_review_enabled: false
+
+  # LLM settings for coding
+  code:
+    model: gpt-5.6-sol
+    temp: 1.0
+    # Full analysis modules and repairs need room for complete code. This is
+    # an output ceiling, not a target length or the input context limit.
+    max_tokens: 16000
+
+  # LLM settings for evaluating program output / tracebacks
+  feedback:
+    model: gpt-5.6-sol
+    # gpt-4o
+    temp: 0.5
+    max_tokens: 8192
+
+  vlm_feedback:
+    model: gpt-5.6-sol
+    temp: 0.5
+    max_tokens: null
+
+  search:
+    max_debug_depth: 3
+    debug_prob: 0.5
+    num_drafts: 3
+    max_children_per_parent: 3
+    prune_duplicate_code: True
+    prune_invalid_reflections: False
+
+  reflection:
+    enabled: True
+    model: gpt-5.6-sol
+    temp: 0.2
+    max_tokens: 4096
+    max_context_chars: 24000
+
+  memory:
+    model: gpt-5.6-sol
+    temp: 0.2
+    max_tokens: 1200
+    long_term_max_chars: 8000
+    short_term_max_chars: 5000
+    new_events_max_chars: 8000
+
+  # Options for summarizing findings and selecting the best node
+  # If not specified, the default behavior will be used.
+
+  summary:
+    model: gpt-5.6-sol
+    temp: 0.3
+
+  select_node:
+    model: gpt-5.6-sol
+    temp: 0.3

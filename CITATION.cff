@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the CellScientist preprint when using this research code."
+type: software
+title: "CellScientist: Grounding Autonomous Scientific Discovery in Biological Knowledge and Data"
+authors:
+  - family-names: Sun
+    given-names: Yuyang
+  - family-names: Ju
+    given-names: Tianjie
+  - family-names: Wang
+    given-names: Xiaotian
+  - family-names: Fei
+    given-names: Hao
+preferred-citation:
+  type: unpublished
+  title: "CellScientist: Grounding Autonomous Scientific Discovery in Biological Knowledge and Data"
+  year: 2026
+  authors:
+    - family-names: Sun
+      given-names: Yuyang
+    - family-names: Ju
+      given-names: Tianjie
+    - family-names: Wang
+      given-names: Xiaotian
+    - family-names: Fei
+      given-names: Hao

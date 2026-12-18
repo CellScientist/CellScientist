@@ -1,0 +1,54 @@
+# LLM APIs
+anthropic
+backoff
+openai==2.53.0
+# Viz
+matplotlib
+pillow
+pypdf
+pymupdf4llm
+seaborn
+# Common Requirements
+numpy
+transformers
+datasets
+tiktoken
+wandb
+tqdm
+rich
+humanize
+dataclasses-json
+funcy
+black
+genson
+shutup
+python-igraph
+coolname
+jsonschema
+omegaconf
+botocore
+boto3
+requests
+pyyaml
+# Tested together with scvi-tools and Pyro
+torch==2.11.0
+torchvision==0.26.0
+torchaudio==2.11.0
+psutil
+# Single-cell analysis
+anndata
+scanpy
+pandas>=2.2,<3
+scikit-learn
+scipy
+lifelines
+# Local literature retrieval
+chromadb
+python-dotenv
+pysqlite3-binary; sys_platform == "linux" and platform_machine == "x86_64"
+sentence-transformers
+# Executable single-cell adapters
+scvi-tools==1.4.2
+leidenalg==0.12.0
+harmonypy==2.0.0
+bbknn==1.6.0
