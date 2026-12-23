@@ -5,7 +5,7 @@
   Yuyang Sun · Tianjie Ju · Xiaotian Wang · Hao Fei
 </p>
 <p align="center">
-  <a href="https://cellscientist.github.io/">学术主页</a> · <a href="https://cellscientist.github.io/research/CellScientist.pdf">论文 PDF</a> · <a href="https://cellscientist.github.io/project.html">项目网站</a> · <a href="https://cellscientist.github.io/demo.html">演示</a> · <a href="README.md">English</a>
+  <a href="https://cellscientist.github.io/">🌐 学术主页</a> · <a href="https://cellscientist.github.io/research/CellScientist.pdf">论文 PDF</a> · <a href="https://huggingface.co/spaces/CellScientist/CellScientist"><strong>🤗 在 Hugging Face 下载</strong></a> · <a href="https://cellscientist.github.io/project.html">项目网站</a> · <a href="https://cellscientist.github.io/demo.html">演示</a> · <a href="README.md">English</a>
 </p>
 
 CellScientist 是一个面向**单细胞与空间组学**的自主科研智能体。给定研究问题和数据集，它会提出假设，检查数据能支持哪些比较，执行分析，并把论文中的结论与实验记录关联起来。

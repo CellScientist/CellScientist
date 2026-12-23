@@ -5,7 +5,7 @@
   Yuyang Sun · Tianjie Ju · Xiaotian Wang · Hao Fei
 </p>
 <p align="center">
-  <a href="https://cellscientist.github.io/">Homepage</a> · <a href="https://cellscientist.github.io/research/CellScientist.pdf">Paper (PDF)</a> · <a href="https://cellscientist.github.io/project.html">Project Website</a> · <a href="https://cellscientist.github.io/demo.html">Demo</a> · <a href="README.zh-CN.md">中文</a>
+  <a href="https://cellscientist.github.io/">🌐 Homepage</a> · <a href="https://cellscientist.github.io/research/CellScientist.pdf">Paper (PDF)</a> · <a href="https://huggingface.co/spaces/CellScientist/CellScientist"><strong>🤗 Download on Hugging Face</strong></a> · <a href="https://cellscientist.github.io/project.html">Project Website</a> · <a href="https://cellscientist.github.io/demo.html">Demo</a> · <a href="README.zh-CN.md">中文</a>
 </p>
 
 CellScientist is an autonomous research agent for **single-cell and spatial omics**. Given a research question and a dataset, it proposes hypotheses, checks which comparisons the data support, runs the analyses and links manuscript claims to recorded results.
